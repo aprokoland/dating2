@@ -1,81 +1,68 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-MZ" translate="no">
 <head>
-    <!-- Essential for Mobile Visibility -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta charset="UTF-8">
-
-    <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1409409100934830');
-    fbq('track', 'PageView');
-    </script>
-    <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=1409409100934830&ev=PageView&noscript=1"
-    /></noscript>
-
-    <script type="text/javascript">
-        // Language detection logic
-        window.onload = function() {
-            var userLang = navigator.language || navigator.userLanguage;
-            var textElement = document.getElementById("loading-text");
-
-            if (userLang.includes('pt')) {
-                textElement.innerHTML = "Por favor, aguarde...";
-            } else if (userLang.includes('fr')) {
-                textElement.innerHTML = "Veuillez patienter...";
-            } else {
-                textElement.innerHTML = "Please Wait...";
-            }
-        };
-
-        // Redirect logic (700ms delay)
-        setTimeout(function() {
-            window.location.replace("https://shorturl.at/7kcnW");
-        }, 400);
-    </script>
-
-    <!-- Fallback redirect if JS is disabled -->
-    <meta http-equiv="refresh" content="1;url=https://shorturl.at/7kcnW">
-
-    <style>
-        body {
-            text-align: center;
-            font-family: sans-serif;
-            background-color: #fff;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            height: 100vh; /* Centers content vertically on any screen */
-        }
-        .l {
-            border: 5px solid #f3f3f3;
-            border-top: 5px solid #3498db;
-            border-radius: 50%;
-            width: 50px; /* Slightly larger for better mobile visibility */
-            height: 50px;
-            animation: s 1s linear infinite;
-            margin-bottom: 20px;
-        }
-        @keyframes s { to { transform: rotate(360deg); } }
-        p {
-            font-size: 18px;
-            color: #333;
-            margin: 0;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chat with people worldwide and get rewarded</title>
+<style>
+:root{--bg:#eafaf5;--card:#fff;--ink:#0d2b2a;--muted:#4f6e6b;--brand:#0f9d8a;--on-brand:#fff;--line:#cfeee6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071d1c;--card:#0e2a28;--ink:#eafffb;--muted:#9cc3be;--brand:#2fd1ba;--on-brand:#04201c;--line:#1b4440;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#071d1c;--card:#0e2a28;--ink:#eafffb;--muted:#9cc3be;--brand:#2fd1ba;--on-brand:#04201c;--line:#1b4440;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.4;display:flex;align-items:center;justify-content:center}
+.wrap{width:100%;max-width:480px;padding:20px 16px;text-align:center}
+.lang{display:inline-flex;background:var(--card);border:2px solid var(--line);border-radius:99px;padding:3px;margin-bottom:18px}
+.lang button{font:700 14px/1 inherit;font-family:inherit;color:var(--muted);background:none;border:0;border-radius:99px;padding:9px 15px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand)}
+.lang button:focus-visible,.opt:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.flags{font-size:34px;letter-spacing:6px;margin-bottom:10px}
+h1{font-size:clamp(28px,8vw,38px);line-height:1.08;letter-spacing:-.025em;font-weight:800;margin:0 0 10px}
+p{margin:0 0 22px;color:var(--muted)}
+.q{font-weight:700;margin:0 0 12px;color:var(--ink)}
+.opt{display:block;width:100%;font:700 19px/1.2 inherit;font-family:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:18px;padding:17px;margin-bottom:10px;text-decoration:none;transition:border-color .15s,transform .1s}
+.opt:hover{border-color:var(--brand)}
+.opt:active{transform:scale(.98)}
+.fine{font-size:12px;color:var(--muted);margin:16px 0 0}
+.desk{display:none;min-height:100%;align-items:center;justify-content:center;text-align:center;padding:24px}
+.desk>div{max-width:360px}
+.desk .flags{font-size:44px}
+html.nomobile .wrap{display:none}
+html.nomobile .desk{display:flex}
+</style>
+<script>
+(function(){var ua=navigator.userAgent||"";var m=/Android|iPhone|iPod|iPad|Mobile|Windows Phone/i.test(ua)||(navigator.maxTouchPoints>1&&matchMedia("(pointer:coarse)").matches);if(!m)document.documentElement.classList.add("nomobile")})();
+</script>
 </head>
 <body>
-    <div class="l"></div>
-    <p id="loading-text">Please Wait...</p>
+<div class="desk"><div><div class="flags" aria-hidden="true">📱</div><h1 data-t="dh">Abra isto no seu telemóvel</h1><p data-t="dp">Esta página foi feita para dispositivos móveis. Visite-a no seu telemóvel para continuar.</p></div></div>
+<main class="wrap">
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-l="pt" aria-pressed="true">🇲🇿 Português</button>
+    <button type="button" data-l="en" aria-pressed="false">🇬🇧 English</button>
+  </div>
+  <div class="flags" aria-hidden="true">🇧🇷 🇯🇵 🇫🇷 🇮🇳</div>
+  <h1 data-t="h">Converse com pessoas de todo o mundo e ganhe recompensas</h1>
+  <p data-t="s">Conheça pessoas simpáticas de outros países e ganhe por cada conversa.</p>
+  <p class="q" data-t="q">O que quer fazer?</p>
+  <a class="opt" href="https://1buv.com/link?z=12535137&var={SOURCE_ID}&ymid={CLICK_ID}" data-t="o1">🤝 Fazer novos amigos</a>
+  <a class="opt" href="https://1buv.com/link?z=12535137&var={SOURCE_ID}&ymid={CLICK_ID}" data-t="o2">💰 Só ganhar recompensas</a>
+  <p class="fine" data-t="f">Patrocinado. As recompensas e a elegibilidade variam. Consulte os termos da oferta.</p>
+</main>
+<script>
+var T={
+pt:{h:"Converse com pessoas de todo o mundo e ganhe recompensas",s:"Conheça pessoas simpáticas de outros países e ganhe por cada conversa.",q:"O que quer fazer?",o1:"🤝 Fazer novos amigos",o2:"💰 Só ganhar recompensas",f:"Patrocinado. As recompensas e a elegibilidade variam. Consulte os termos da oferta.",dh:"Abra isto no seu telemóvel",dp:"Esta página foi feita para dispositivos móveis. Visite-a no seu telemóvel para continuar.",lang:"pt-MZ"},
+en:{h:"Chat with people worldwide and get rewarded",s:"Meet friendly people from other countries and earn for every conversation.",q:"What do you want to do?",o1:"🤝 Make new friends",o2:"💰 Just earn rewards",f:"Sponsored. Rewards and eligibility vary. See offer terms.",dh:"Open this on your phone",dp:"This page is made for mobile devices. Visit it from your phone to continue.",lang:"en"}
+};
+function setLang(l){
+  document.documentElement.lang=T[l].lang;
+  document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=T[l][e.dataset.t]});
+  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
+}
+document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
+setLang("pt");
+</script>
 </body>
 </html>
