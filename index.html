@@ -1,68 +1,145 @@
 <!DOCTYPE html>
-<html lang="pt-MZ" translate="no">
+<html lang="en" translate="no">
 <head>
-<meta charset="utf-8">
-<meta name="google" content="notranslate">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Chat with people worldwide and get rewarded</title>
-<style>
-:root{--bg:#eafaf5;--card:#fff;--ink:#0d2b2a;--muted:#4f6e6b;--brand:#0f9d8a;--on-brand:#fff;--line:#cfeee6;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071d1c;--card:#0e2a28;--ink:#eafffb;--muted:#9cc3be;--brand:#2fd1ba;--on-brand:#04201c;--line:#1b4440;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#071d1c;--card:#0e2a28;--ink:#eafffb;--muted:#9cc3be;--brand:#2fd1ba;--on-brand:#04201c;--line:#1b4440;color-scheme:dark}
-*,*::before,*::after{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.4;display:flex;align-items:center;justify-content:center}
-.wrap{width:100%;max-width:480px;padding:20px 16px;text-align:center}
-.lang{display:inline-flex;background:var(--card);border:2px solid var(--line);border-radius:99px;padding:3px;margin-bottom:18px}
-.lang button{font:700 14px/1 inherit;font-family:inherit;color:var(--muted);background:none;border:0;border-radius:99px;padding:9px 15px;cursor:pointer}
-.lang button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand)}
-.lang button:focus-visible,.opt:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
-.flags{font-size:34px;letter-spacing:6px;margin-bottom:10px}
-h1{font-size:clamp(28px,8vw,38px);line-height:1.08;letter-spacing:-.025em;font-weight:800;margin:0 0 10px}
-p{margin:0 0 22px;color:var(--muted)}
-.q{font-weight:700;margin:0 0 12px;color:var(--ink)}
-.opt{display:block;width:100%;font:700 19px/1.2 inherit;font-family:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:18px;padding:17px;margin-bottom:10px;text-decoration:none;transition:border-color .15s,transform .1s}
-.opt:hover{border-color:var(--brand)}
-.opt:active{transform:scale(.98)}
-.fine{font-size:12px;color:var(--muted);margin:16px 0 0}
-.desk{display:none;min-height:100%;align-items:center;justify-content:center;text-align:center;padding:24px}
-.desk>div{max-width:360px}
-.desk .flags{font-size:44px}
-html.nomobile .wrap{display:none}
-html.nomobile .desk{display:flex}
-</style>
-<script>
-(function(){var ua=navigator.userAgent||"";var m=/Android|iPhone|iPod|iPad|Mobile|Windows Phone/i.test(ua)||(navigator.maxTouchPoints>1&&matchMedia("(pointer:coarse)").matches);if(!m)document.documentElement.classList.add("nomobile")})();
-</script>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Chat & Get Rewarded</title>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'media',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          keyframes: {
+            popIn: {
+              '0%': { opacity: '0', transform: 'translateY(12px) scale(0.97)' },
+              '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 10px 30px -5px rgba(79, 70, 229, 0.45)' },
+              '50%': { boxShadow: '0 14px 36px -2px rgba(79, 70, 229, 0.65)' },
+            }
+          },
+          animation: {
+            'pop-in': 'popIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'pulse-glow': 'pulseGlow 2.5s ease-in-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+<link rel="me" href="https://www.blogger.com/profile/18110309435231374074" />
+<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+<meta name='google-adsense-platform-domain' content='blogspot.com'/>
 </head>
-<body>
-<div class="desk"><div><div class="flags" aria-hidden="true">📱</div><h1 data-t="dh">Abra isto no seu telemóvel</h1><p data-t="dp">Esta página foi feita para dispositivos móveis. Visite-a no seu telemóvel para continuar.</p></div></div>
-<main class="wrap">
-  <div class="lang" role="group" aria-label="Language">
-    <button type="button" data-l="pt" aria-pressed="true">🇲🇿 Português</button>
-    <button type="button" data-l="en" aria-pressed="false">🇬🇧 English</button>
-  </div>
-  <div class="flags" aria-hidden="true">🇧🇷 🇯🇵 🇫🇷 🇮🇳</div>
-  <h1 data-t="h">Converse com pessoas de todo o mundo e ganhe recompensas</h1>
-  <p data-t="s">Conheça pessoas simpáticas de outros países e ganhe por cada conversa.</p>
-  <p class="q" data-t="q">O que quer fazer?</p>
-  <a class="opt" href="https://1buv.com/link?z=12535137&var={SOURCE_ID}&ymid={CLICK_ID}" data-t="o1">🤝 Fazer novos amigos</a>
-  <a class="opt" href="https://1buv.com/link?z=12535137&var={SOURCE_ID}&ymid={CLICK_ID}" data-t="o2">💰 Só ganhar recompensas</a>
-  <p class="fine" data-t="f">Patrocinado. As recompensas e a elegibilidade variam. Consulte os termos da oferta.</p>
-</main>
-<script>
-var T={
-pt:{h:"Converse com pessoas de todo o mundo e ganhe recompensas",s:"Conheça pessoas simpáticas de outros países e ganhe por cada conversa.",q:"O que quer fazer?",o1:"🤝 Fazer novos amigos",o2:"💰 Só ganhar recompensas",f:"Patrocinado. As recompensas e a elegibilidade variam. Consulte os termos da oferta.",dh:"Abra isto no seu telemóvel",dp:"Esta página foi feita para dispositivos móveis. Visite-a no seu telemóvel para continuar.",lang:"pt-MZ"},
-en:{h:"Chat with people worldwide and get rewarded",s:"Meet friendly people from other countries and earn for every conversation.",q:"What do you want to do?",o1:"🤝 Make new friends",o2:"💰 Just earn rewards",f:"Sponsored. Rewards and eligibility vary. See offer terms.",dh:"Open this on your phone",dp:"This page is made for mobile devices. Visit it from your phone to continue.",lang:"en"}
-};
-function setLang(l){
-  document.documentElement.lang=T[l].lang;
-  document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=T[l][e.dataset.t]});
-  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
-}
-document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
-setLang("pt");
-</script>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white min-h-screen flex items-center justify-center p-5 antialiased">
+
+  <main class="w-full max-w-[380px] text-center animate-pop-in">
+    <!-- Top Live Status Pill -->
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm text-xs font-semibold text-slate-700 dark:text-slate-300 mb-6">
+      <span class="relative flex h-2 w-2">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+      </span>
+      <span>1,400+ online right now</span>
+    </div>
+
+    <!-- Clean Bold Headline -->
+    <h1 class="text-[34px] sm:text-[38px] font-black tracking-tight leading-[1.08] mb-3">
+      Get rewarded for every chat.
+    </h1>
+
+    <p class="text-[15px] text-slate-500 dark:text-slate-400 mb-6 leading-relaxed max-w-[310px] mx-auto">
+      Connect with real people worldwide and start earning from your first message.
+    </p>
+
+    <!-- Single Realistic Incoming Message Preview -->
+    <div id="match-card" class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 mb-6 text-left shadow-sm flex items-center gap-3.5 transition-all duration-300">
+      <div class="relative shrink-0">
+        <div id="match-flag" class="w-11 h-11 rounded-full bg-indigo-100 dark:bg-indigo-950 flex items-center justify-center text-xl">
+          🇧🇷
+        </div>
+        <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-white dark:border-slate-900 rounded-full"></span>
+      </div>
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center justify-between gap-2">
+          <span id="match-name" class="text-xs font-bold text-slate-900 dark:text-white">Camila &bull; Brazil</span>
+          <span id="match-time" class="text-[10px] font-medium text-emerald-600 dark:text-emerald-400">Just now</span>
+        </div>
+        <p id="match-msg" class="text-[13px] text-slate-600 dark:text-slate-300 truncate">
+          "Hey! Want to chat and earn together? 👋"
+        </p>
+      </div>
+    </div>
+
+    <!-- High-Contrast Single Action Button -->
+    <a href="https://1buv.com/link?z=12563538&var={SOURCE_ID}&ymid={CLICK_ID}"
+       class="group inline-flex items-center justify-center gap-2 w-full py-4 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white font-bold text-[17px] animate-pulse-glow transition-all duration-150">
+      <span>Start Chatting Now</span>
+      <svg class="w-5 h-5 transition-transform duration-150 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+      </svg>
+    </a>
+
+    <!-- Micro Trust Line -->
+    <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-3.5">
+      Free to join &bull; Takes less than 30 seconds
+    </p>
+
+    <!-- Fine Print -->
+    <p class="text-[11px] text-slate-400 dark:text-slate-600 mt-6">
+      Sponsored. Rewards and eligibility vary. See offer terms.
+    </p>
+  </main>
+
+  <!-- Dynamic Match Rotation Script -->
+  <script>
+    (function () {
+      const matches = [
+        { flag: '🇧🇷', name: 'Camila • Brazil', time: 'Just now', msg: '"Hey! Want to chat and earn together? 👋"' },
+        { flag: '🇯🇵', name: 'Kenji • Japan', time: 'Online', msg: '"Hi there! Looking for a quick friendly chat 😊"' },
+        { flag: '🇫🇷', name: 'Chloé • France', time: 'Just now', msg: '"Salut! Let\'s talk and grab rewards 💬"' },
+        { flag: '🇮🇳', name: 'Rohan • India', time: 'Active now', msg: '"Hey! Ready to start our first conversation?"' },
+        { flag: '🇺🇸', name: 'Maya • USA', time: 'Just now', msg: '"Love this app! Want to say hi? ✨"' },
+        { flag: '🇩🇪', name: 'Lukas • Germany', time: 'Online', msg: '"Hey! Anyone free to chat right now? 🙌"' }
+      ];
+
+      let index = 0;
+      const card = document.getElementById('match-card');
+      const flagEl = document.getElementById('match-flag');
+      const nameEl = document.getElementById('match-name');
+      const timeEl = document.getElementById('match-time');
+      const msgEl = document.getElementById('match-msg');
+
+      setInterval(() => {
+        // Subtle fade out before swapping content
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(4px)';
+
+        setTimeout(() => {
+          index = (index + 1) % matches.length;
+          const m = matches[index];
+          flagEl.textContent = m.flag;
+          nameEl.textContent = m.name;
+          timeEl.textContent = m.time;
+          msgEl.textContent = m.msg;
+
+          // Fade back in
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        }, 250);
+      }, 3200);
+    })();
+  </script>
+
 </body>
 </html>
