@@ -20,8 +20,12 @@
       padding-top: env(safe-area-inset-top, 0px);
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px);
+    }
     body {
       margin: 0;
       min-height: 100vh;
@@ -107,7 +111,9 @@
       font-size: 0.75rem;
     }
     @media (prefers-reduced-motion: reduce) {
-      .btn { transition: none; }
+      .btn {
+        transition: none;
+      }
     }
   </style>
   <link rel="me" href="https://www.blogger.com/profile/12933395717014087099" />
@@ -119,8 +125,9 @@
     <h1>Are you 18 years or older?</h1>
     <p class="sub">Confirm to participate in the giveaway.</p>
     <div class="choices">
-      <a class="btn yes"https://1buv.com/link?z=12535137&var={SOURCE_ID}&ymid={CLICK_ID}">Yes, continue</a>
-      <a class="btn no" https://1buv.com/link?z=12535137&var={SOURCE_ID}&ymid={CLICK_ID}">No</a>
+      <!-- Fixed: added href="" and rel="noopener noreferrer" to both links -->
+      <a class="btn yes" href="https://1buv.com/link?z=12535137&var={SOURCE_ID}&ymid={CLICK_ID}" rel="noopener noreferrer">Yes, continue</a>
+      <a class="btn no" href="https://1buv.com/link?z=12535137&var={SOURCE_ID}&ymid={CLICK_ID}" rel="noopener noreferrer">No</a>
     </div>
     <p class="fine">Prizes are not guaranteed. Terms and conditions of eligibility apply.</p>
   </main>
