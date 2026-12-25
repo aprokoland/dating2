@@ -1,145 +1,128 @@
 <!DOCTYPE html>
-<html lang="en" translate="no">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="google" content="notranslate">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Chat & Get Rewarded</title>
-  <!-- Load Inter Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <!-- Load Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'media',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          keyframes: {
-            popIn: {
-              '0%': { opacity: '0', transform: 'translateY(12px) scale(0.97)' },
-              '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
-            },
-            pulseGlow: {
-              '0%, 100%': { boxShadow: '0 10px 30px -5px rgba(79, 70, 229, 0.45)' },
-              '50%': { boxShadow: '0 14px 36px -2px rgba(79, 70, 229, 0.65)' },
-            }
-          },
-          animation: {
-            'pop-in': 'popIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-            'pulse-glow': 'pulseGlow 2.5s ease-in-out infinite',
-          }
-        }
-      }
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Are you 18 years or older?</title>
+  <style>
+    :root {
+      --bg1: #f1f4f8;
+      --bg2: #f1f4f8;
+      --card: #ffffff;
+      --text: #14211b;
+      --muted: #5a6a62;
+      --accent: #1f6f50;
+      --accent-text: #ffffff;
+      --green: #0f7a4f;
+      --line: #e3e9e5;
+      color-scheme: light;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
     }
-  </script>
-<link rel="me" href="https://www.blogger.com/profile/18110309435231374074" />
-<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
-<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background: radial-gradient(circle at 50% 0%, var(--bg1), var(--bg2) 70%);
+      background-color: var(--bg2);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    main {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border-radius: 20px;
+      padding: 36px 26px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(20, 33, 27, 0.12);
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 2.3rem;
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 0 0 26px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .btn {
+      display: block;
+      padding: 18px 12px;
+      font-family: inherit;
+      font-size: 1.15rem;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .yes {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: 0;
+      box-shadow: 0 6px 0 #124d36;
+    }
+    .yes:hover {
+      transform: translateY(2px);
+      box-shadow: 0 4px 0 #124d36;
+    }
+    .yes:active {
+      transform: translateY(6px);
+      box-shadow: 0 0 0 #124d36;
+    }
+    .no {
+      background: #fff;
+      color: var(--text);
+      border: 2px solid var(--line);
+    }
+    .no:hover {
+      border-color: var(--muted);
+    }
+    .btn:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 3px;
+    }
+    .fine {
+      margin: 24px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn { transition: none; }
+    }
+  </style>
+  <link rel="me" href="https://www.blogger.com/profile/12933395717014087099" />
+  <meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+  <meta name='google-adsense-platform-domain' content='blogspot.com'/>
 </head>
-<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white min-h-screen flex items-center justify-center p-5 antialiased">
-
-  <main class="w-full max-w-[380px] text-center animate-pop-in">
-    <!-- Top Live Status Pill -->
-    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm text-xs font-semibold text-slate-700 dark:text-slate-300 mb-6">
-      <span class="relative flex h-2 w-2">
-        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-      </span>
-      <span>1,400+ online right now</span>
+<body>
+  <main>
+    <h1>Are you 18 years or older?</h1>
+    <p class="sub">Confirm to participate in the giveaway.</p>
+    <div class="choices">
+      <a class="btn yes"https://1buv.com/link?z=12535137&var={SOURCE_ID}&ymid={CLICK_ID}">Yes, continue</a>
+      <a class="btn no" https://1buv.com/link?z=12535137&var={SOURCE_ID}&ymid={CLICK_ID}">No</a>
     </div>
-
-    <!-- Clean Bold Headline -->
-    <h1 class="text-[34px] sm:text-[38px] font-black tracking-tight leading-[1.08] mb-3">
-      Get rewarded for every chat.
-    </h1>
-
-    <p class="text-[15px] text-slate-500 dark:text-slate-400 mb-6 leading-relaxed max-w-[310px] mx-auto">
-      Connect with real people worldwide and start earning from your first message.
-    </p>
-
-    <!-- Single Realistic Incoming Message Preview -->
-    <div id="match-card" class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 mb-6 text-left shadow-sm flex items-center gap-3.5 transition-all duration-300">
-      <div class="relative shrink-0">
-        <div id="match-flag" class="w-11 h-11 rounded-full bg-indigo-100 dark:bg-indigo-950 flex items-center justify-center text-xl">
-          🇧🇷
-        </div>
-        <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-white dark:border-slate-900 rounded-full"></span>
-      </div>
-      <div class="min-w-0 flex-1">
-        <div class="flex items-center justify-between gap-2">
-          <span id="match-name" class="text-xs font-bold text-slate-900 dark:text-white">Camila &bull; Brazil</span>
-          <span id="match-time" class="text-[10px] font-medium text-emerald-600 dark:text-emerald-400">Just now</span>
-        </div>
-        <p id="match-msg" class="text-[13px] text-slate-600 dark:text-slate-300 truncate">
-          "Hey! Want to chat and earn together? 👋"
-        </p>
-      </div>
-    </div>
-
-    <!-- High-Contrast Single Action Button -->
-    <a href="https://1buv.com/link?z=12563538&var={SOURCE_ID}&ymid={CLICK_ID}"
-       class="group inline-flex items-center justify-center gap-2 w-full py-4 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white font-bold text-[17px] animate-pulse-glow transition-all duration-150">
-      <span>Start Chatting Now</span>
-      <svg class="w-5 h-5 transition-transform duration-150 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
-      </svg>
-    </a>
-
-    <!-- Micro Trust Line -->
-    <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-3.5">
-      Free to join &bull; Takes less than 30 seconds
-    </p>
-
-    <!-- Fine Print -->
-    <p class="text-[11px] text-slate-400 dark:text-slate-600 mt-6">
-      Sponsored. Rewards and eligibility vary. See offer terms.
-    </p>
+    <p class="fine">Prizes are not guaranteed. Terms and conditions of eligibility apply.</p>
   </main>
-
-  <!-- Dynamic Match Rotation Script -->
-  <script>
-    (function () {
-      const matches = [
-        { flag: '🇧🇷', name: 'Camila • Brazil', time: 'Just now', msg: '"Hey! Want to chat and earn together? 👋"' },
-        { flag: '🇯🇵', name: 'Kenji • Japan', time: 'Online', msg: '"Hi there! Looking for a quick friendly chat 😊"' },
-        { flag: '🇫🇷', name: 'Chloé • France', time: 'Just now', msg: '"Salut! Let\'s talk and grab rewards 💬"' },
-        { flag: '🇮🇳', name: 'Rohan • India', time: 'Active now', msg: '"Hey! Ready to start our first conversation?"' },
-        { flag: '🇺🇸', name: 'Maya • USA', time: 'Just now', msg: '"Love this app! Want to say hi? ✨"' },
-        { flag: '🇩🇪', name: 'Lukas • Germany', time: 'Online', msg: '"Hey! Anyone free to chat right now? 🙌"' }
-      ];
-
-      let index = 0;
-      const card = document.getElementById('match-card');
-      const flagEl = document.getElementById('match-flag');
-      const nameEl = document.getElementById('match-name');
-      const timeEl = document.getElementById('match-time');
-      const msgEl = document.getElementById('match-msg');
-
-      setInterval(() => {
-        // Subtle fade out before swapping content
-        card.style.opacity = '0';
-        card.style.transform = 'translateY(4px)';
-
-        setTimeout(() => {
-          index = (index + 1) % matches.length;
-          const m = matches[index];
-          flagEl.textContent = m.flag;
-          nameEl.textContent = m.name;
-          timeEl.textContent = m.time;
-          msgEl.textContent = m.msg;
-
-          // Fade back in
-          card.style.opacity = '1';
-          card.style.transform = 'translateY(0)';
-        }, 250);
-      }, 3200);
-    })();
-  </script>
-
 </body>
 </html>
